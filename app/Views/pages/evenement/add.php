@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ajouter Événement</title>
+</head>
+<body>
+    <h1>Ajouter un Événement</h1>
+
+    <?php if(session()->getFlashdata('errors')): ?>
+        <ul style="color:red;">
+            <?php foreach(session()->getFlashdata('errors') as $error): ?>
+                <li><?= $error ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
+    <form action="<?= site_url('evenement/store') ?>" method="post">
+        <label for="titre">Titre:</label>
+        <input type="text" name="titre" id="titre" value="<?= set_value('titre') ?>"><br><br>
+
+        <label for="description">Description:</label>
+        <textarea name="description" id="description"><?= set_value('description') ?></textarea><br><br>
+
+        <label for="date_debut">Date Début:</label>
+        <input type="date" name="date_debut" id="date_debut" value="<?= set_value('date_debut') ?>"><br><br>
+
+        <label for="date_fin">Date Fin:</label>
+        <input type="date" name="date_fin" id="date_fin" value="<?= set_value('date_fin') ?>"><br><br>
+
+        <label for="typeevenement_id">Type d'Événement:</label>
+        <input type="number" name="typeevenement_id" id="typeevenement_id" value="<?= set_value('typeevenement_id') ?>"><br><br>
+
+        <button type="submit">Ajouter</button>
+    </form>
+
+    <a href="<?= site_url('evenement') ?>">Retour à la liste</a>
+</body>
+</html>
